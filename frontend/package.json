@@ -4,45 +4,30 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "vue-cli-service serve",
-    "build": "vue-cli-service build --dest=../backend/public",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "vue": "^3.5.0",
+    "@vue/compat": "^3.5.0",
     "axios": "^1.22.0",
-    "eslint-plugin-prettier": "^3.1.2",
-    "vue": "^2.6.11",
-    "vue-router": "^3.1.6"
+    "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "@fullhuman/postcss-purgecss": "^2.1.0",
-    "@vue/cli-plugin-babel": "^5.0.9",
-    "@vue/cli-plugin-eslint": "^5.0.9",
-    "@vue/cli-service": "^5.0.9",
-    "babel-eslint": "^10.1.0",
-    "eslint": "^7.32.0",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-vue": "^7.20.0",
-    "postcss-import": "^12.0.1",
-    "postcss-nested": "^4.2.1",
-    "postcss-scss": "^2.0.0",
-    "postcss-strip-inline-comments": "^0.1.5",
-    "tailwindcss": "^1.2.0",
-    "vue-template-compiler": "^2.6.11"
+    "vite": "latest",
+    "@vitejs/plugin-vue": "latest",
+    "tailwindcss": "^3.4.19",
+    "postcss": "^8.5.34",
+    "postcss-import": "latest",
+    "postcss-nested": "latest",
+    "postcss-scss": "latest",
+    "autoprefixer": "latest"
   },
-  "overrides": {
-    "yorkie": {
-      "cross-spawn": "6.0.10",
-      "execa": {
-        "cross-spawn": "6.0.10"
-      }
-    },
-    "websocket-driver": "^0.8.3",
-    "serialize-javascript": "^7.1.3",
-    "sockjs": {
-      "uuid": "^11.1.1"
-    }
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
   }
 }

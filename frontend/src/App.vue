@@ -5,9 +5,7 @@
         <router-link to="/" :exact="$route.path !== '/search'" class="mr-6">Search</router-link>
         <router-link to="/add" class="">Add</router-link>
       </nav>
-      <transition name="slide-fade" mode="out-in">
-        <router-view />
-      </transition>
+      <router-view v-slot="{ Component }"><transition name="slide-fade" mode="out-in"><component :is="Component" /></transition></router-view>
     </div>
   </div>
 </template>
