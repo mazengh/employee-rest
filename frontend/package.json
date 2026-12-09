@@ -5,29 +5,30 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite",
+    "serve": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "vue": "^3.5.0",
-    "@vue/compat": "^3.5.0",
+    "vue": "^3.5.47",
+    "@vue/compat": "^3.5.47",
     "axios": "^1.22.0",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
     "vite": "latest",
     "@vitejs/plugin-vue": "latest",
+    "@vue/compiler-sfc": "^3.5.47",
     "tailwindcss": "^3.4.19",
     "postcss": "^8.5.34",
-    "postcss-import": "latest",
-    "postcss-nested": "latest",
-    "postcss-scss": "latest",
-    "autoprefixer": "latest"
+    "autoprefixer": "^10.4.21",
+    "postcss-nested": "^7.0.2",
+    "postcss-import": "^16.1.0"
   },
   "engines": {
-    "node": ">=22.12.0",
-    "npm": ">=10"
+    "node": ">=24",
+    "npm": ">=11"
   }
 }
