@@ -19,11 +19,15 @@ jobs:
         working-directory: frontend
         run: |
           npm audit --json > "$RUNNER_TEMP/before-0.json" || true
+          npm pkg set 'overrides.yorkie.cross-spawn=6.0.10' 'overrides.websocket-driver=^0.8.3' 'overrides.serialize-javascript=^7.1.3' 'overrides.sockjs.uuid=^11.1.1'
+          npm pkg set 'dependencies.axios=^1.22.0'
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm audit fix --package-lock-only --ignore-scripts --no-fund > "$RUNNER_TEMP/fix-0.log" 2>&1 || true
           cat "$RUNNER_TEMP/fix-0.log"
           npm audit --json > "$RUNNER_TEMP/after-0.json" || true
           node -e 'const fs=require("fs");for(const stage of ["before","after"]){const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/"+stage+"-0.json"));if(!r.metadata?.vulnerabilities)throw Error(JSON.stringify(r));console.log("AUDIT_0_"+stage+" "+JSON.stringify(r.metadata.vulnerabilities));if(stage==="after")for(const [k,v] of Object.entries(r.vulnerabilities||{}))console.log("REMAINING "+JSON.stringify({name:k,severity:v.severity,range:v.range,fix:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{name:x.name,title:x.title,range:x.range}),nodes:v.nodes}));}'
           npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         with:
