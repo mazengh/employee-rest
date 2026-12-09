@@ -3,7 +3,7 @@
     <p v-if="errors.length" class="add-form__warning">
       <b>Please correct the following error(s):</b>
       <ul class="ml-4 mt-2 mb-3">
-        <li v-for="error in errors">{{ error }}</li>
+        <li v-for="error in errors" :key="error">{{ error }}</li>
       </ul>
     </p>
     <div>
