@@ -34,7 +34,10 @@
   },
   "overrides": {
     "yorkie": {
-      "cross-spawn": "6.0.10"
+      "cross-spawn": "6.0.10",
+      "execa": {
+        "cross-spawn": "6.0.10"
+      }
     },
     "websocket-driver": "^0.8.3",
     "serialize-javascript": "^7.1.3",
